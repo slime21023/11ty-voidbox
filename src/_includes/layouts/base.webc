@@ -1,0 +1,37 @@
+<!doctype html>
+<html :lang="site.lang || 'en'">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title @text="title ? title + ' | ' + site.name : site.name"></title>
+    <meta :content="description || site.description" name="description" />
+    <link href="/assets/app.css" rel="stylesheet" webc:keep />
+  </head>
+
+  <body class="min-h-screen bg-stone-50 text-slate-900 antialiased">
+    <div class="min-h-screen lg:grid lg:grid-cols-[20rem_minmax(0,1fr)]">
+      <aside class="border-b-2 border-slate-950 bg-amber-100/70 lg:border-r lg:border-b-0">
+        <sidebar
+          :title="site.sidebar.title"
+          :intro="site.sidebar.intro"
+          :links="site.sidebar.links"
+          :tags="tags && tags.length ? tags : site.sidebar.tags"
+          :tagTitle="tags && tags.length ? 'Page Tags' : 'Topic Tags'"
+          :tagDescription="tags && tags.length ? 'Key topics related to this page.' : 'Topics currently covered by this starter project.'"
+        ></sidebar>
+      </aside>
+
+      <main class="bg-stone-50 px-6 py-10 sm:px-10 lg:px-12 lg:py-14">
+        <post
+          :title="title"
+          :description="description"
+          :eyebrow="eyebrow"
+          :date="date"
+          :tags="tags || []"
+          :content="content"
+        ></post>
+      </main>
+    </div>
+  </body>
+</html>
+

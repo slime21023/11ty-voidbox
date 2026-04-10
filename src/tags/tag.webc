@@ -1,0 +1,30 @@
+<p webc:if="tagPosts.length">
+  Here are all posts tagged <strong @text="tag"></strong>:
+</p>
+
+<p webc:if="!tagPosts.length">
+  There are no posts tagged <strong @text="tag"></strong> yet.
+</p>
+
+<ul class="mt-8 space-y-4" webc:if="tagPosts.length">
+  <li
+    webc:for="post of tagPosts"
+    class="rounded-[1.75rem] border-2 border-slate-950 bg-stone-50 px-5 py-4 shadow-[6px_6px_0_0_rgba(15,23,42,0.12)]"
+  >
+    <a
+      class="block text-xl font-semibold text-slate-950 underline decoration-2 underline-offset-4 transition hover:text-brand-700"
+      :href="post.url"
+      @text="post.data.title || post.url"
+    ></a>
+    <p
+      class="mt-2 text-sm font-medium text-slate-600"
+      webc:if="post.date"
+      @text="post.date instanceof Date ? post.date.toISOString().slice(0, 10) : post.date"
+    ></p>
+    <p
+      class="mt-2 text-base leading-7 text-slate-700"
+      webc:if="post.data.description"
+      @text="post.data.description"
+    ></p>
+  </li>
+</ul>

@@ -1,0 +1,53 @@
+<section class="flex h-full flex-col gap-6 px-6 py-8 lg:px-8">
+  <div class="space-y-3">
+    <p class="text-xs font-semibold uppercase tracking-[0.3em] text-brand-700">
+      Sidebar
+    </p>
+    <h2 class="text-2xl font-semibold text-slate-950" @text="title"></h2>
+    <p
+      class="max-w-sm text-sm leading-6 text-slate-700"
+      webc:if="intro"
+      @text="intro"
+    ></p>
+  </div>
+
+  <nav aria-label="Primary navigation">
+    <ul class="space-y-2">
+      <li webc:for="link of (links || [])">
+        <a
+          :href="link.href"
+          class="block rounded-2xl border-2 border-slate-950 bg-stone-50 px-4 py-3 text-sm text-slate-800 shadow-[6px_6px_0_0_rgba(15,23,42,0.12)] transition hover:-translate-y-0.5 hover:border-brand-700 hover:bg-white hover:text-slate-950"
+        >
+          <span class="font-medium" @text="link.label"></span>
+          <span
+            class="mt-1 block text-xs text-slate-600"
+            webc:if="link.description"
+            @text="link.description"
+          ></span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <section class="mt-auto space-y-3 rounded-[1.75rem] border-2 border-slate-950 bg-white px-4 py-4 shadow-[8px_8px_0_0_rgba(15,23,42,0.14)]" webc:if="tags && tags.length">
+    <div class="space-y-1">
+      <p class="text-xs font-semibold uppercase tracking-[0.3em] text-brand-700" @text="tagTitle || 'Tags'"></p>
+      <p
+        class="text-sm leading-6 text-slate-700"
+        webc:if="tagDescription"
+        @text="tagDescription"
+      ></p>
+    </div>
+
+    <ul class="flex flex-wrap gap-2">
+      <li webc:for="tag of tags">
+        <a
+          :href="'/tags/' + encodeURIComponent(tag) + '/'"
+          class="inline-flex rounded-full border-2 border-slate-950 bg-amber-100 px-3 py-1 text-sm font-medium text-slate-900 transition hover:-translate-y-0.5 hover:bg-white hover:text-brand-700"
+          @text="tag"
+        ></a>
+      </li>
+    </ul>
+  </section>
+</section>
+

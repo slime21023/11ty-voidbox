@@ -1,0 +1,40 @@
+<article class="mx-auto max-w-5xl space-y-8 rounded-[2rem] border-2 border-slate-950 bg-white px-6 py-8 shadow-[10px_10px_0_0_rgba(15,23,42,0.14)] sm:px-8 sm:py-10 lg:px-10">
+  <header class="max-w-3xl space-y-4 border-b-2 border-slate-950 pb-6">
+    <p
+      class="text-xs font-semibold uppercase tracking-[0.3em] text-brand-700"
+      webc:if="eyebrow"
+      @text="eyebrow"
+    ></p>
+
+    <h1 class="text-4xl font-semibold tracking-tight text-slate-950 sm:text-5xl" @text="title"></h1>
+
+    <p
+      class="max-w-2xl text-base leading-7 text-slate-700"
+      webc:if="description"
+      @text="description"
+    ></p>
+
+    <div class="flex flex-wrap items-center gap-3 text-sm text-slate-600" webc:if="date || (tags && tags.length)">
+      <time
+        webc:if="date"
+        :datetime="date instanceof Date ? date.toISOString() : date"
+        @text="date instanceof Date ? date.toISOString().slice(0, 10) : date"
+      ></time>
+
+      <ul class="flex flex-wrap gap-2" webc:if="tags && tags.length">
+        <li webc:for="tag of tags">
+          <a
+            :href="'/tags/' + encodeURIComponent(tag) + '/'"
+            class="inline-flex rounded-full border-2 border-slate-950 bg-amber-100 px-3 py-1 font-medium text-slate-800 transition hover:-translate-y-0.5 hover:bg-white hover:text-brand-700"
+            @text="tag"
+          ></a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <div class="markdown-content max-w-none">
+    <template webc:nokeep @raw="content"></template>
+  </div>
+</article>
+
